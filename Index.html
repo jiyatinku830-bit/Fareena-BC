@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Fareena BC Portal</title>
+    <style>
+        body { background: #f0f2f5; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 10px; text-align: center; }
+        .card { background: white; border-radius: 15px; padding: 20px; margin-bottom: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); border: 1px solid #ddd; }
+        h2 { color: #1e293b; border-bottom: 3px solid #f59e0b; display: inline-block; padding-bottom: 4px; }
+        
+        /* Scratch Logic Container */
+        #scratch-container { position: relative; width: 260px; height: 260px; margin: 15px auto; border: 4px solid #f59e0b; border-radius: 12px; display: none; overflow: hidden; }
+        .slot-underneath { position: absolute; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 1; background: #fff; }
+        canvas { position: absolute; top: 0; left: 0; z-index: 2; touch-action: none; cursor: crosshair; }
+
+        /* UI Elements */
+        input { width: 85%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; }
+        .btn { background: #1e293b; color: white; border: none; padding: 15px; width: 90%; border-radius: 8px; font-weight: bold; font-size: 16px; }
+        
+        .qr-img { border: 2px solid #000; padding: 10px; background: white; width: 200px; height: 200px; margin: 10px 0; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        td { padding: 12px; border-bottom: 1px solid #eee; text-align: left; font-size: 14px; }
+        .pending { color: #f59e0b; font-weight: bold; text-align: right; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1 style="margin:0; color:#1e293b;">FAREENA BC</h1>
+        <p style="font-size:14px; color:gray;">Official Group Manager [cite: 2026-01-30]</p>
+    </div>
+
+    <div class="card">
+        <h2>1. Your Official Slot</h2>
+        <div id="login-form">
+            <p>Enter Mobile Number to Reveal Card:</p>
+            <input type="tel" id="mobileInput" placeholder="10-Digit Mobile Number">
+            <button class="btn" onclick="openApp()">REVEAL MY SLOT</button>
+        </div>
+
+        <div id="scratch-container">
+            <div class="slot-underneath">
+                <p style="margin:0; font-size:10px; color:gray;">SLOT NUMBER</p>
+                <h1 id="slotVal" style="font-size: 90px; margin:0; color:#1e293b;">?</h1>
+            </div>
+            <canvas id="scratchCanvas" width="260" height="260"></canvas>
+        </div>
+        <p id="verifiedMsg" style="font-weight:bold; color:#f59e0b; margin-top:10px;"></p>
+    </div>
+
+    <div class="card">
+        <h2>2. Monthly Payment</h2>
+        <p>Scan to pay your ₹1,000 Installment [cite: 2026-01-30]</p>
+        <img src="https://quickchart.io/qr?text=upi://pay?pa=fareenakhan84961@okicici&pn=Fareena%20Eram%20Naqi&cu=INR&size=200" class="qr-img" alt="QR Code">
+        <p style="font-weight:bold; margin:0;">UPI: fareenakhan84961@okicici [cite: 2026-02-01]</p>
+        <p style="color:red; font-size:12px; font-weight:bold; margin-top:10px;">₹20/Day Fine applies after the 12th [cite: 2026-01-30].</p>
+    </div>
+
+    <div class="card">
+        <h2>3. 20-Month Ledger</h2>
+        <table>
+            <tr><td>Month 1 (Feb 2026)</td><td class="pending">Pending</td></tr>
+            <tr><td>Month 2 (Mar 2026)</td><td class="pending">Pending</td></tr>
+            <tr><td>Month 3 (Apr 2026)</td><td class="pending">Pending</td></tr>
+            <tr><td>Month 4 (May 2026)</td><td class="pending">Pending</td></tr>
+            <tr><td>Month 5 (Jun 2026)</td><td class="pending">Pending</td></tr>
+            <tr><td>Month 6 (Jul 2026)</td><td class="pending">Pending</td></tr>
+            <tr><td>Month 7 (Aug 2026)</td><td class="pending">Pending</td></tr>
+            <tr><td>Month 8 (Sep 2026)</td><td class="pending">Pending</td></tr>
+            <tr><td>Month 9 (Oct 2026)</td><td class="pending">Pending</td></tr>
+            <tr><td>Month 10 (Nov 2026)</td><td class="pending">Pending</td></tr>
+            <tr><td>Month 11 (Dec 2026)</td><td class="pending">Pending</td></tr>
+            <tr><td>Month 12 (Jan 2027)</td><td class="pending">Pending</td></tr>
+            <tr><td>Month 13 (Feb 2027)</td><td class="pending">Pending</td></tr>
+            <tr><td>Month 14 (Mar 2027)</td><td class="pending">Pending</td></tr>
+            <tr><td>Month 15 (Apr 2027)</td><td class="pending">Pending</td></tr>
+            <tr><td>Month 16 (May 2027)</td><td class="pending">Pending</td></tr>
+            <tr><td>Month 17 (Jun 2027)</td><td class="pending">Pending</td></tr>
+            <tr><td>Month 18 (Jul 2027)</td><td class="pending">Pending</td></tr>
+            <tr><td>Month 19 (Aug 2027)</td><td class="pending">Pending</td></tr>
+            <tr><td>Month 20 (Sep 2027)</td><td class="pending">Pending</td></tr>
+        </table>
+    </div>
+
+    <script>
+        function openApp() {
+            var val = document.getElementById('mobileInput').value;
+            if (val.length < 10) { alert("Please enter a valid 10-digit number"); return; }
+            
+            document.getElementById('login-form').style.display = 'none';
+            document.getElementById('scratch-container').style.display = 'block';
+            document.getElementById('verifiedMsg').innerText = "Verified: " + val;
+
+            // Secure Math (Slots 3-19) [cite: 2026-02-01]
+            var h = 0;
+            for (var i = 0; i < val.length; i++) h = val.charCodeAt(i) + ((h << 5) - h);
+            document.getElementById('slotVal').innerText = Math.abs(h % 17) + 3;
+
+            // Scratch Canvas Setup
+            var canvas = document.getElementById('scratchCanvas');
+            var ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#cbd5e1';
+            ctx.fillRect(0, 0, 260, 260);
+            ctx.fillStyle = '#475569';
+            ctx.font = 'bold 18px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('RUB TO REVEAL', 130, 135);
+
+            var isPressed = false;
+            canvas.addEventListener('mousedown', function(){ isPressed = true; });
+            canvas.addEventListener('touchstart', function(e){ isPressed = true; e.preventDefault(); });
+            window.addEventListener('mouseup', function(){ isPressed = false; });
+            window.addEventListener('touchend', function(){ isPressed = false; });
+            
+            function scratch(e) {
+                if (!isPressed) return;
+                var rect = canvas.getBoundingClientRect();
+                var x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+                var y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.beginPath(); ctx.arc(x, y, 35, 0, 6.28); ctx.fill();
+            }
+            canvas.addEventListener('mousemove', scratch);
+            canvas.addEventListener('touchmove', scratch);
+        }
+    </script>
+</body>
+  </html>
